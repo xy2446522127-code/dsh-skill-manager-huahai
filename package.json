@@ -1,0 +1,56 @@
+{
+  "name": "dsh-skill-manager-huahai",
+  "description": "DeepSeek Harness (DSH) skill manager for Git-sourced skills: install / update / uninstall skills that live in git repositories, plus manual and on-startup auto-check-and-update. Host half manages git operations and JSON APIs (list/status/update/update-all/reset/install/uninstall/log + startup check); browser half provides a settings-page UI. Reuses the MIT-licensed dsh-skills-manage skeleton.",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "skills",
+    "git",
+    "plugin",
+    "skill-manager"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xy2446522127-code/dsh-skill-manager-huahai.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-home-paths": "^0.1.0-rc.6"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
