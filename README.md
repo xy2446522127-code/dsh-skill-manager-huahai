@@ -13,7 +13,8 @@
 - **强制重置**：丢弃本地改动并 `git reset --hard` 到远端（危险，需确认）。
 - **卸载**：校验路径后删除受管目录与条目（需确认）。
 - **自动更新**：启动 DSH 时对启用项执行「检查 + 快进更新」，失败静默记录、不阻断启动。
-- **插件管理**：列出当前 profile 已装载的 DSH 插件（Cordis loader 实时状态 + 声明依赖 + bundle 层），可**添加插件**（pnpm add + 自动接入 bundle 层）与**移除插件**（pnpm remove）。
+- **插件管理**：**只列出你自己安装的** DSH 插件（以 profile `dependencies` 为权威；DSH 系统自带插件如 `@deepseek-ai/dsh-base` 自动隐藏、不纳入管理），可**添加插件**（pnpm add + 自动接入 bundle 层）与**移除插件**（pnpm remove）。
+- **按类区分**：界面分「技能管理（仅你安装的 git 源）」与「插件管理（仅你安装的）」两个独立分区，只操作自己安装部署的内容。
 
 写入 `~/.dsh/skills` 后，DSH 的 filesystem 提供方（Chokidar）自动重发现，**无需重启**即可让新技能生效。插件安装/移除需重启 DSH 后生效。
 
