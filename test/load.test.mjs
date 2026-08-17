@@ -23,6 +23,9 @@ const ctx = {
   webServer: {
     register(route) { registeredRoutes.push(route.path + ' (handler registered)'); },
   },
+  loader: {
+    entries() { return [] },
+  },
 }
 
 // Disable startup auto-check delay in test (we just verify module imports cleanly)

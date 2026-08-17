@@ -13,8 +13,9 @@
 - **强制重置**：丢弃本地改动并 `git reset --hard` 到远端（危险，需确认）。
 - **卸载**：校验路径后删除受管目录与条目（需确认）。
 - **自动更新**：启动 DSH 时对启用项执行「检查 + 快进更新」，失败静默记录、不阻断启动。
+- **插件管理**：列出当前 profile 已装载的 DSH 插件（Cordis loader 实时状态 + 声明依赖 + bundle 层），可**添加插件**（pnpm add + 自动接入 bundle 层）与**移除插件**（pnpm remove）。
 
-写入 `~/.dsh/skills` 后，DSH 的 filesystem 提供方（Chokidar）自动重发现，**无需重启**即可让新技能生效。
+写入 `~/.dsh/skills` 后，DSH 的 filesystem 提供方（Chokidar）自动重发现，**无需重启**即可让新技能生效。插件安装/移除需重启 DSH 后生效。
 
 ## 安装
 
@@ -64,6 +65,7 @@ dsh plugin --profile web add dsh-skill-manager-huahai
 | 字段 | 含义 |
 |---|---|
 | `autoStartup` | 启动 DSH 时是否自动检查+更新启用项 |
+| `profile` | 插件管理操作的 profile 名（默认 `web`） |
 | `sources[].auto` | 该源是否参与自动更新 / 全部更新 |
 | `sources[].ref` | 分支或标签 |
 
@@ -80,6 +82,11 @@ dsh plugin --profile web add dsh-skill-manager-huahai
 | `/api/skill-manager-huahai/install` | POST | 校验 + clone 安装新源 |
 | `/api/skill-manager-huahai/uninstall` | POST | 卸载（校验路径 + 删除） |
 | `/api/skill-manager-huahai/auto` | POST | 设置 autoStartup |
+| `/api/skill-manager-huahai/plugins/list` | GET | 插件清单：实时 loader 条目 + 声明依赖 + bundle 层 |
+| `/api/skill-manager-huahai/plugins/install` | POST | pnpm add 安装插件到 profile + 自动 bundle 接入 |
+| `/api/skill-manager-huahai/plugins/remove` | POST | pnpm remove 移除插件 + 自动 bundle 调整 |
+
+插件管理操作的 profile 由配置项 `profile` 决定（默认 `web`，即 `$DSH_HOME/profiles/web`）。
 
 接口仅允许 loopback（`localhost/127.0.0.1/[::1]`）访问。
 
